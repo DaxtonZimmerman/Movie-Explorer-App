@@ -25,7 +25,7 @@ export default function MovieCard({ movie }) {
             <span>Poster unavailable</span>
           </div>
         )}
-        <span className="poster-overlay">View on IMDb ↗</span>
+        <span className="poster-overlay">View on IMDb</span>
       </a>
       <div className="movie-meta">
         <span>{movie.Year}</span>

@@ -67,14 +67,21 @@ describe("useMovies", () => {
     });
     await finishSearch();
     expect(result.current).toEqual({ movies: [], loading: false, error: "" });
-
   });
   it("loads recommendations on empty searches and restores them after clearing", async () => {
     fetch.mockImplementation(async (url) => {
       const title = new URL(url).searchParams.get("s");
-      return { ok: true, json: async () => ({ Response: "True", Search: [movie, { ...movie, imdbID: title, Title: title }] }) };
+      return {
+        ok: true,
+        json: async () => ({
+          Response: "True",
+          Search: [movie, { ...movie, imdbID: title, Title: title }],
+        }),
+      };
     });
-    const { result, rerender } = renderHook(({ term }) => useMovies(term), { initialProps: { term: "" } });
+    const { result, rerender } = renderHook(({ term }) => useMovies(term), {
+      initialProps: { term: "" },
+    });
     await finishSearch();
     expect(fetch).toHaveBeenCalledTimes(5);
     expect(result.current.movies).toHaveLength(6);

@@ -1,9 +1,4 @@
-export default function StatusMessage({
-  loading,
-  error,
-  movieCount,
-  searchTerm,
-}) {
+export default function StatusMessage({ loading, error, movieCount }) {
   if (!loading && !error && movieCount > 0) return null;
   return (
     <div
@@ -20,7 +15,11 @@ export default function StatusMessage({
             ? "Error fetching movies"
             : "No movies found"}
       </h3>
-      {error ? <p>{error.replace(/^Error fetching movies\.\s*/, "")}</p> : !loading && <p>Try another title.</p>}
+      {error ? (
+        <p>{error.replace(/^Error fetching movies\.\s*/, "")}</p>
+      ) : (
+        !loading && <p>Try another title.</p>
+      )}
     </div>
   );
 }

@@ -9,16 +9,23 @@ export default function App() {
   const { movies, loading, error } = useMovies(searchTerm);
 
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <a href="./" className="brand">
-          Movie Explorer<span className="brand-dot">.</span>
+    <div className="page">
+      <header className="header">
+        <a href="./" className="brand" aria-label="NOTFLIX home">
+          NOTFLIX
         </a>
+        <span>Movie Explorer</span>
       </header>
       <main>
         <section className="intro" aria-labelledby="page-title">
-          <h1 id="page-title">Find a movie.</h1>
-          <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+          <div className="intro-content">
+            <p className="label">
+              Questionable movies. Unquestionably good snacks.
+            </p>
+            <h1 id="page-title">Seriously unserious cinema.</h1>
+            <p>Search for a movie and find something to watch next.</p>
+            <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+          </div>
         </section>
         <section
           className="results"
@@ -32,7 +39,7 @@ export default function App() {
                   Results for <span>“{searchTerm.trim()}”</span>
                 </>
               ) : (
-                "Recommended movies"
+                "Featured picks"
               )}
             </h2>
             <span className="result-count" aria-live="polite">
@@ -45,13 +52,15 @@ export default function App() {
             loading={loading}
             error={error}
             movieCount={movies.length}
-            searchTerm={searchTerm}
           />
           {!loading && !error && <MovieList movies={movies} />}
         </section>
       </main>
       <footer>
-        <a href="https://www.omdbapi.com/" target="_blank" rel="noreferrer">Powered by OMDb</a>
+        <span>NOTFLIX · Movie Explorer · Class project</span>
+        <a href="https://www.omdbapi.com/" target="_blank" rel="noreferrer">
+          Powered by OMDb
+        </a>
       </footer>
     </div>
   );
